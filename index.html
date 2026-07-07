@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>🏆 كأس العالم 2026 - التوقعات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+    </script>
+    <style>
+        /* ============================================================
+           ROOT & RESET – عصري، نظيف، أنيق
+           ============================================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-primary: #0b0f1a;
+            --bg-secondary: #111b2b;
+            --bg-card: rgba(18, 28, 46, 0.85);
+            --bg-card-hover: rgba(30, 50, 80, 0.90);
+            --bg-input: rgba(255, 255, 255, 0.03);
+            --gold: #e4b34a;
+            --gold-light: #f3d88a;
+            --gold-glow: rgba(212, 167, 69, 0.18);
+            --gold-gradient: linear-gradient(145deg, #f3d88a, #c99a2e);
+            --text-primary: #ecf3fa;
+            --text-secondary: #8aa0c0;
+            --text-muted: #4f6b8a;
+            --success: #31d67a;
+            --success-bg: rgba(49, 214, 122, 0.10);
+            --danger: #f25a6a;
+            --danger-bg: rgba(242, 90, 106, 0.10);
+            --border-subtle: rgba(255, 255, 255, 0.04);
+            --border-gold: rgba(212, 167, 69, 0.25);
+            --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.60), 0 0 0 1px rgba(255, 255, 255, 0.02);
+            --shadow-glow: 0 0 80px rgba(212, 167, 69, 0.04);
+            --radius-lg: 28px;
+            --radius-md: 18px;
+            --radius-sm: 12px;
+            --transition: all 0.25s cubic-bezier(0.3, 0, 0, 1);
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            font-size: 14px;
+            line-height: 1.6;
+            transition: var(--transition);
+            padding: 8px;
+            display: flex;
+            justify-content: center;
+        }
+
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 20px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 20px;
+        }
+
+        .app-container {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--gold-light);
+            font-size: 1.8rem;
+            margin-bottom: 16px;
+            text-shadow: 0 0 40px rgba(212, 167, 69, 0.10);
+        }
+
+        /* ============================================================
+           HEADER
+           ============================================================ */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            padding: 6px 14px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-gold);
+            margin-bottom: 14px;
+            backdrop-filter: blur(14px);
+            box-shadow: var(--shadow-card);
+            min-height: 44px;
+        }
+
+        .header .actions {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .header .actions button {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            letter-spacing: 0.2px;
+            backdrop-filter: blur(4px);
+        }
+
+        .header .actions button:hover {
+            background: var(--gold-glow);
+            border-color: var(--gold);
+            color: var(--gold-light);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(212, 167, 69, 0.10);
+        }
+
+        .header .update-info {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+        }
+
+        /* ============================================================
+           TABS
+           ============================================================ */
+        .main-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 4px;
+            margin-bottom: 14px;
+            backdrop-filter: blur(14px);
+            box-shadow: var(--shadow-card);
+            flex-wrap: wrap;
+        }
+
+        .main-tabs .tab-btn {
+            padding: 6px 16px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            flex: 1;
+            min-width: 80px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .main-tabs .tab-btn:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .main-tabs .tab-btn.active {
+            background: var(--gold-glow);
+            color: var(--gold-light);
+            box-shadow: 0 0 30px rgba(212, 167, 69, 0.05);
+            border: 1px solid var(--border-gold);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeInModal 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInModal {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+           MATCHES TABLE
+           ============================================================ */
+        .matches-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-card), var(--shadow-glow);
+            backdrop-filter: blur(14px);
+        }
+
+        .round-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            padding: 8px 0 12px 0;
+            border-bottom: 2px solid var(--border-gold);
+            margin-top: 16px;
+            margin-bottom: 12px;
+        }
+
+        .round-title:first-of-type {
+            margin-top: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            font-size: 0.8rem;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-secondary);
+            padding: 8px 6px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+            font-weight: 700;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 8px 6px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+            vertical-align: middle;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .flag-icon {
+            font-size: 1.1rem;
+            margin-left: 4px;
+        }
+
+        .score {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--gold-light);
+        }
+
+        .status-badge {
+            font-size: 0.55rem;
+            padding: 2px 10px;
+            border-radius: 40px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .status-badge.finished {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        .status-badge.pending {
+            background: var(--gold-glow);
+            color: var(--gold-light);
+        }
+
+        .status-badge.not-started {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-muted);
+        }
+
+        .status-badge.live {
+            background: var(--danger-bg);
+            color: var(--danger);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .predict-btn {
+            background: var(--gold-gradient);
+            border: none;
+            color: #0b0f1a;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.6rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .predict-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(212, 167, 69, 0.15);
+        }
+
+        .predict-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .predict-btn.saved {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px 16px;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: var(--radius-lg);
+            border: 1px dashed var(--border-subtle);
+        }
+
+        .empty-state .icon {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* ============================================================
+           MODAL
+           ============================================================ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(24px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            animation: fadeInModal 0.25s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 20px 24px;
+            max-width: 500px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.60);
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 8px;
+            left: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            background: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        .modal-title {
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            margin-bottom: 6px;
+            padding-top: 4px;
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .modal-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin: 10px 0;
+        }
+
+        .modal-options button {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .modal-options button:hover {
+            background: var(--gold-glow);
+            border-color: var(--gold);
+            color: var(--gold-light);
+        }
+
+        .modal-options button.selected {
+            background: var(--gold-glow);
+            border-color: var(--gold);
+            color: var(--gold-light);
+            box-shadow: 0 0 30px rgba(212, 167, 69, 0.05);
+        }
+
+        .modal-submit {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: var(--radius-sm);
+            background: var(--gold-gradient);
+            color: #0b0f1a;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            margin-top: 8px;
+        }
+
+        .modal-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(212, 167, 69, 0.15);
+        }
+
+        .modal-submit:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ============================================================
+           TOAST
+           ============================================================ */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(49, 214, 122, 0.96);
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            z-index: 99999;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+            animation: fadeInModal 0.25s ease;
+            backdrop-filter: blur(12px);
+            display: none;
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        .toast.error {
+            background: rgba(242, 90, 106, 0.96);
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 640px) {
+            body {
+                padding: 4px;
+            }
+
+            .header {
+                padding: 4px 10px;
+                min-height: 34px;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .header .actions button {
+                font-size: 0.5rem;
+                padding: 3px 8px;
+            }
+
+            .main-tabs .tab-btn {
+                padding: 4px 10px;
+                font-size: 0.6rem;
+                min-width: 60px;
+                flex: 1 1 auto;
+            }
+
+            .matches-section {
+                padding: 10px 8px;
+            }
+
+            table {
+                font-size: 0.65rem;
+            }
+
+            th,
+            td {
+                padding: 4px 3px;
+            }
+
+            .score {
+                font-size: 0.8rem;
+            }
+
+            .flag-icon {
+                font-size: 0.9rem;
+            }
+
+            .predict-btn {
+                font-size: 0.5rem;
+                padding: 3px 8px;
+            }
+
+            .modal-content {
+                padding: 14px 16px;
+                max-width: 98%;
+            }
+
+            .round-title {
+                font-size: 0.9rem;
+            }
+
+            h1 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* ============================================================
+           SCROLLBAR للمودال
+           ============================================================ */
+        .modal-content::-webkit-scrollbar {
+            width: 3px;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <h1>🏆 كأس العالم 2026</h1>
+
+        <!-- ===== HEADER ===== -->
+        <div class="header">
+            <div class="actions">
+                <button onclick="loadGames()">🔄 تحديث</button>
+                <button onclick="location.reload()">🗑️</button>
+            </div>
+            <div class="update-info" id="updateInfo">آخر تحديث: -</div>
+        </div>
+
+        <!-- ===== TABS ===== -->
+        <div class="main-tabs" id="mainTabs">
+            <button class="tab-btn active" data-tab="matches" onclick="switchTab('matches')">📋 المباريات</button>
+            <button class="tab-btn" data-tab="myPredictions" onclick="switchTab('myPredictions')">🔮 توقعاتي</button>
+        </div>
+
+        <!-- ===== تبويب المباريات ===== -->
+        <div class="tab-content active" id="tab-matches">
+            <div class="matches-section" id="matchesContainer">
+                <div class="empty-state"><span class="icon">⏳</span> جاري تحميل المباريات...</div>
+            </div>
+        </div>
+
+        <!-- ===== تبويب توقعاتي ===== -->
+        <div class="tab-content" id="tab-myPredictions">
+            <div class="matches-section" id="myPredictionsContainer">
+                <div class="empty-state"><span class="icon">📭</span> لم تقم بتسجيل الدخول بعد<br>
+                    <small style="color:var(--text-muted);font-size:0.6rem;">أدخل اسمك واضغط على أي مباراة لتوقع</small>
+                </div>
+            </div>
+        </div>
+
+        <footer style="text-align:center;font-size:0.5rem;color:var(--text-muted);border-top:1px solid var(--border-subtle);padding-top:12px;margin-top:12px;">
+            غرفة معلمي سعيد بن العاص
+        </footer>
+    </div>
+
+    <!-- ===== MODAL للتوقع ===== -->
+    <div class="modal-overlay" id="predictModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePredictModal()">✕</button>
+            <div class="modal-title" id="predictModalTitle">🔮 توقع النتيجة</div>
+            <div class="modal-subtitle" id="predictModalSubtitle"></div>
+
+            <div style="margin:8px 0;">
+                <label style="font-size:0.7rem;color:var(--text-secondary);display:block;margin-bottom:4px;">👤 اسمك</label>
+                <input type="text" id="userNameInput" placeholder="أدخل اسمك"
+                    style="width:100%;padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-subtle);background:var(--bg-input);color:var(--text-primary);font-family:inherit;font-size:0.8rem;">
+            </div>
+
+            <div style="font-size:0.7rem;color:var(--text-secondary);margin-bottom:6px;">اختر الفائز:</div>
+            <div class="modal-options" id="predictOptions">
+                <button data-team="team1" onclick="selectPrediction('team1')">🏆 الفريق الأول</button>
+                <button data-team="team2" onclick="selectPrediction('team2')">🏆 الفريق الثاني</button>
+                <button data-team="draw" onclick="selectPrediction('draw')">🤝 تعادل</button>
+            </div>
+
+            <button class="modal-submit" id="submitPredictionBtn" onclick="submitPrediction()">✅ حفظ التوقع</button>
+        </div>
+    </div>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // ============================================================
+        //  CONFIGURATION
+        // ============================================================
+        const API = "https://worldcup26.ir/get/games";
+
+        // ============================================================
+        //  SUPABASE CONFIGURATION (رابط كامل)
+        // ============================================================
+        const SUPABASE_URL = "https://szjxwhsmefqpfcebtvei.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_0um28lgPMHcjDOThT0UgDA_K-Y7Wmx3";
+
+        let supabaseClient = null;
+        try {
+            supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            console.log("✅ Supabase client initialized");
+        } catch (e) {
+            console.warn("⚠️ Supabase init error:", e);
+        }
+
+        // ============================================================
+        //  STATE
+        // ============================================================
+        let allGames = [];
+        let userPredictions = [];
+        let currentMatch = null;
+        let selectedTeam = null;
+        let currentUser = localStorage.getItem('wc_user_name') || '';
+        let selectedMatchId = null;
+
+        // ============================================================
+        //  TRANSLATION HELPERS
+        // ============================================================
+        const nameMapping = {
+            "مکزیک": "المكسيك",
+            "Mexico": "المكسيك",
+            "مكسيك": "المكسيك",
+            "آفریقای جنوبی": "جنوب أفريقيا",
+            "South Africa": "جنوب أفريقيا",
+            "افریقای جنوبی": "جنوب أفريقيا",
+            "کره جنوبی": "كوريا الجنوبية",
+            "South Korea": "كوريا الجنوبية",
+            "جمهوری چک": "التشيك",
+            "Czech Republic": "التشيك",
+            "چک": "التشيك",
+            "کانادا": "كندا",
+            "Canada": "كندا",
+            "بوسنی و هرزگوین": "البوسنة والهرسك",
+            "Bosnia and Herzegovina": "البوسنة والهرسك",
+            "آمریکا": "أمريكا",
+            "United States": "أمريكا",
+            "امریکا": "أمريكا",
+            "پاراگوئه": "باراغواي",
+            "Paraguay": "باراغواي",
+            "هائیتی": "هايتي",
+            "Haiti": "هايتي",
+            "اسکاتلند": "إسكتلندا",
+            "Scotland": "إسكتلندا",
+            "برزیل": "البرازيل",
+            "Brazil": "البرازيل",
+            "برزیل": "البرازيل",
+            "مراکش": "المغرب",
+            "Morocco": "المغرب",
+            "مراكش": "المغرب",
+            "قطر": "قطر",
+            "Qatar": "قطر",
+            "سوئیس": "سويسرا",
+            "Switzerland": "سويسرا",
+            "سویس": "سويسرا",
+            "ساحل عاج": "ساحل العاج",
+            "Ivory Coast": "ساحل العاج",
+            "اکوادور": "الإكوادور",
+            "Ecuador": "الإكوادور",
+            "آلمان": "ألمانيا",
+            "Germany": "ألمانيا",
+            "کوراسائو": "كوراساو",
+            "Curaçao": "كوراساو",
+            "کوراساو": "كوراساو",
+            "هلند": "هولندا",
+            "Netherlands": "هولندا",
+            "ژاپن": "اليابان",
+            "Japan": "اليابان",
+            "سوئد": "السويد",
+            "Sweden": "السويد",
+            "تونس": "تونس",
+            "Tunisia": "تونس",
+            "ایران": "إيران",
+            "Iran": "إيران",
+            "نیوزیلند": "نيوزيلندا",
+            "New Zealand": "نيوزيلندا",
+            "اسپانیا": "إسبانيا",
+            "Spain": "إسبانيا",
+            "کیپ ورد": "الرأس الأخضر",
+            "Cape Verde": "الرأس الأخضر",
+            "بلژیک": "بلجيكا",
+            "Belgium": "بلجيكا",
+            "مصر": "مصر",
+            "Egypt": "مصر",
+            "عربستان": "السعودية",
+            "عربستان سعودی": "السعودية",
+            "سعودی": "السعودية",
+            "Saudi Arabia": "السعودية",
+            "اروگوئه": "أوروغواي",
+            "Uruguay": "أوروغواي",
+            "فرانسه": "فرنسا",
+            "France": "فرنسا",
+            "سنگال": "السنغال",
+            "Senegal": "السنغال",
+            "عراق": "العراق",
+            "Iraq": "العراق",
+            "نروژ": "النرويج",
+            "Norway": "النرويج",
+            "آرژانتین": "الأرجنتين",
+            "Argentina": "الأرجنتين",
+            "ارژانتین": "الأرجنتين",
+            "الجزایر": "الجزائر",
+            "Algeria": "الجزائر",
+            "اتریش": "النمسا",
+            "Austria": "النمسا",
+            "اتریش": "النمسا",
+            "اردن": "الأردن",
+            "Jordan": "الأردن",
+            "پرتغال": "البرتغال",
+            "پرتقال": "البرتغال",
+            "Portugal": "البرتغال",
+            "جمهوری دموکراتیک کنگو": "جمهورية الكونغو الديمقراطية",
+            "کنگو دمکراتیک": "جمهورية الكونغو الديمقراطية",
+            "کنگو دموکراتیک": "جمهورية الكونغو الديمقراطية",
+            "جمهوری کنگو": "جمهورية الكونغو الديمقراطية",
+            "Democratic Republic of the Congo": "جمهورية الكونغو الديمقراطية",
+            "DR Congo": "جمهورية الكونغو الديمقراطية",
+            "Congo DR": "جمهورية الكونغو الديمقراطية",
+            "Congo (DR)": "جمهورية الكونغو الديمقراطية",
+            "Congo": "جمهورية الكونغو الديمقراطية",
+            "الكونغو": "جمهورية الكونغو الديمقراطية",
+            "انگلستان": "إنجلترا",
+            "England": "إنجلترا",
+            "کرواسی": "كرواتيا",
+            "Croatia": "كرواتيا",
+            "ازبکستان": "أوزبكستان",
+            "Uzbekistan": "أوزبكستان",
+            "کلمبیا": "كولومبيا",
+            "Colombia": "كولومبيا",
+            "غنا": "غانا",
+            "Ghana": "غانا",
+            "پاناما": "بنما",
+            "Panama": "بنما",
+            "استرالیا": "أستراليا",
+            "Australia": "أستراليا",
+            "ترکیه": "تركيا",
+            "Turkey": "تركيا"
+        };
+
+        function translateToArabic(raw) {
+            if (!raw) return "";
+            let trimmed = raw.trim();
+            if (nameMapping[trimmed]) return nameMapping[trimmed];
+            let lower = trimmed.toLowerCase();
+            for (let [key, value] of Object.entries(nameMapping)) {
+                if (key.toLowerCase() === lower) return value;
+            }
+            if (trimmed.includes("کنگو") || trimmed.includes("الكونغو") || trimmed.toLowerCase().includes("congo")) {
+                return "جمهورية الكونغو الديمقراطية";
+            }
+            return trimmed;
+        }
+
+        // ============================================================
+        //  EMOJI FLAGS
+        // ============================================================
+        function getFlag(name) {
+            const map = {
+                "المكسيك": "🇲🇽",
+                "جنوب أفريقيا": "🇿🇦",
+                "الأرجنتين": "🇦🇷",
+                "الجزائر": "🇩🇿",
+                "النمسا": "🇦🇹",
+                "الأردن": "🇯🇴",
+                "البرتغال": "🇵🇹",
+                "جمهورية الكونغو الديمقراطية": "🇨🇩",
+                "كوريا الجنوبية": "🇰🇷",
+                "التشيك": "🇨🇿",
+                "كندا": "🇨🇦",
+                "البوسنة والهرسك": "🇧🇦",
+                "أمريكا": "🇺🇸",
+                "العراق": "🇮🇶",
+                "سويسرا": "🇨🇭",
+                "قطر": "🇶🇦",
+                "البرازيل": "🇧🇷",
+                "المغرب": "🇲🇦",
+                "هايتي": "🇭🇹",
+                "إسكتلندا": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+                "أستراليا": "🇦🇺",
+                "تركيا": "🇹🇷",
+                "ألمانيا": "🇩🇪",
+                "كوراساو": "🇨🇼",
+                "اليابان": "🇯🇵",
+                "هولندا": "🇳🇱",
+                "الإكوادور": "🇪🇨",
+                "ساحل العاج": "🇨🇮",
+                "السويد": "🇸🇪",
+                "تونس": "🇹🇳",
+                "إسبانيا": "🇪🇸",
+                "الرأس الأخضر": "🇨🇻",
+                "مصر": "🇪🇬",
+                "بلجيكا": "🇧🇪",
+                "السعودية": "🇸🇦",
+                "أوروغواي": "🇺🇾",
+                "إيران": "🇮🇷",
+                "نيوزيلندا": "🇳🇿",
+                "السنغال": "🇸🇳",
+                "فرنسا": "🇫🇷",
+                "النرويج": "🇳🇴",
+                "إنجلترا": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+                "كرواتيا": "🇭🇷",
+                "بنما": "🇵🇦",
+                "كولومبيا": "🇨🇴",
+                "أوزبكستان": "🇺🇿",
+                "غانا": "🇬🇭",
+                "باراغواي": "🇵🇾"
+            };
+            return map[name] || "🏁";
+        }
+
+        // ============================================================
+        //  CHECK FUNCTION (لتحديد الأدوار)
+        // ============================================================
+        function check(match, values) {
+            return values.some(v =>
+                String(match.type || "")
+                .toLowerCase()
+                .includes(v.toLowerCase()) ||
+                String(match.group || "")
+                .toLowerCase()
+                .includes(v.toLowerCase())
+            );
+        }
+
+        // ============================================================
+        //  TOAST
+        // ============================================================
+        function showToast(msg, isError = false) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast show' + (isError ? ' error' : '');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ============================================================
+        //  SWITCH TABS
+        // ============================================================
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            document.querySelector(`.tab-btn[data-tab="${tabId}"]`).classList.add('active');
+
+            if (tabId === 'myPredictions') {
+                renderMyPredictions();
+            }
+        }
+
+        // ============================================================
+        //  LOAD GAMES
+        // ============================================================
+        async function loadGames() {
+            try {
+                const container = document.getElementById("matchesContainer");
+                container.innerHTML = `<div class="empty-state"><span class="icon">⏳</span> جاري تحميل المباريات...</div>`;
+
+                const response = await fetch(API + "?time=" + Date.now());
+                const data = await response.json();
+                const games = Array.isArray(data) ? data : data.games;
+
+                if (!games) {
+                    throw "لا توجد بيانات مباريات";
+                }
+
+                allGames = games;
+                console.log("✅ Games loaded:", games.length);
+
+                // جلب توقعات المستخدم من Supabase
+                if (supabaseClient && currentUser) {
+                    await loadUserPredictions();
+                }
+
+                renderMatches();
+                document.getElementById("updateInfo").textContent =
+                    "آخر تحديث: " + new Date().toLocaleTimeString("ar-SA");
+
+            } catch (error) {
+                console.error(error);
+                document.getElementById("matchesContainer").innerHTML = `
+                    <div class="empty-state"><span class="icon">❌</span> حدث خطأ: ${error}</div>
+                `;
+            }
+        }
+
+        // ============================================================
+        //  LOAD USER PREDICTIONS
+        // ============================================================
+        async function loadUserPredictions() {
+            if (!supabaseClient || !currentUser) return;
+
+            try {
+                const { data, error } = await supabaseClient
+                    .from("predictions")
+                    .select("*")
+                    .eq("user_name", currentUser);
+
+                if (error) throw error;
+                userPredictions = data || [];
+                console.log("✅ User predictions loaded:", userPredictions.length);
+            } catch (e) {
+                console.warn("⚠️ Failed to load predictions:", e);
+                userPredictions = [];
+            }
+        }
+
+        // ============================================================
+        //  CHECK MATCH STATUS (منطق بسيط وواضح)
+        // ============================================================
+        function getMatchStatus(match) {
+            // 1. المباريات المنتهية - فقط عندما يكون هناك إشارة واضحة
+            if (match.finished === "TRUE" || match.finished === true) {
+                return { status: 'finished', text: '✅ انتهت', class: 'finished' };
+            }
+            
+            if (match.status === "finished" || match.status === "Final" || match.status === "FT") {
+                return { status: 'finished', text: '✅ انتهت', class: 'finished' };
+            }
+
+            // 2. المباريات الجارية - فقط عندما يكون time_elapsed رقماً (يعني 45, 80, 90+)
+            const elapsed = match.time_elapsed || '';
+            // إذا كان الوقت المنقضي رقم (ليس نصاً) والمباراة ليست منتهية
+            if (elapsed && elapsed !== "-" && elapsed !== "" && !isNaN(parseInt(elapsed))) {
+                // إذا كان الرقم 90 أو أكثر أو يحتوي على + فهي انتهت
+                if (parseInt(elapsed) >= 90 || elapsed.includes('+')) {
+                    return { status: 'finished', text: '✅ انتهت', class: 'finished' };
+                }
+                // وإلا فهي جارية
+                return { status: 'live', text: '🟢 جارية', class: 'live' };
+            }
+
+            // 3. أي شيء آخر = لم تبدأ
+            return { status: 'not-started', text: '⏳ لم تبدأ', class: 'not-started' };
+        }
+
+        // ============================================================
+        //  RENDER MATCHES
+        // ============================================================
+        function renderMatches() {
+            const container = document.getElementById("matchesContainer");
+
+            // تحديد الأدوار
+            const rounds = {
+                "ربع النهائي": m =>
+                    check(m, ["qf", "quarter", "quarter_final", "quarter-final"]),
+                "نصف النهائي": m =>
+                    check(m, ["sf", "semi", "semi_final", "semi-final"]),
+                "المركز الثالث": m =>
+                    check(m, ["3rd", "third", "third_place", "third-place"]),
+                "النهائي": m =>
+                    check(m, ["final", "championship", "winner"])
+            };
+
+            let html = "";
+
+            for (let round in rounds) {
+                let matches = allGames.filter(rounds[round]);
+
+                // فرز المباريات حسب التاريخ
+                matches.sort((a, b) => {
+                    const dateA = new Date(a.local_date || a.date || 0);
+                    const dateB = new Date(b.local_date || b.date || 0);
+                    return dateA - dateB;
+                });
+
+                html += `<div class="round-title">🏅 ${round}</div>`;
+
+                if (matches.length === 0) {
+                    html += `
+                        <div class="empty-state" style="padding:12px;font-size:0.7rem;">
+                            <span class="icon">⏳</span> لم يتم تحديد المباراة بعد
+                        </div>
+                    `;
+                    continue;
+                }
+
+                html += `
+                    <table>
+                        <tr>
+                            <th>الفريق الأول</th>
+                            <th>النتيجة</th>
+                            <th>الفريق الثاني</th>
+                            <th>التاريخ</th>
+                            <th>الحالة</th>
+                            <th>توقع</th>
+                        </tr>
+                `;
+
+                matches.forEach(match => {
+                    let homeRaw = match.home_team_name_fa ||
+                        match.home_team_name_en ||
+                        match.home_team_label ||
+                        "-";
+                    let awayRaw = match.away_team_name_fa ||
+                        match.away_team_name_en ||
+                        match.away_team_label ||
+                        "-";
+
+                    let home = translateToArabic(homeRaw);
+                    let away = translateToArabic(awayRaw);
+
+                    let homeFlag = getFlag(home);
+                    let awayFlag = getFlag(away);
+
+                    // الحصول على حالة المباراة
+                    const matchStatus = getMatchStatus(match);
+                    const isFinished = matchStatus.status === 'finished';
+                    const isLive = matchStatus.status === 'live';
+
+                    // التحقق من وجود "Winner" في اسم المباراة
+                    const matchName = (match.name || match.match_name || "").toLowerCase();
+                    const isWinnerMatch = matchName.includes("winner");
+
+                    // تاريخ المباراة
+                    const matchDate = match.local_date || match.date || "-";
+                    let formattedDate = matchDate;
+                    try {
+                        const d = new Date(matchDate);
+                        if (!isNaN(d.getTime())) {
+                            formattedDate = d.toLocaleDateString('ar-SA', {
+                                day: 'numeric',
+                                month: 'short',
+                                year: 'numeric'
+                            });
+                            if (d.getHours() > 0 || d.getMinutes() > 0) {
+                                formattedDate += ` ${d.getHours().toString().padStart(2,'0')}:${d.getMinutes().toString().padStart(2,'0')}`;
+                            }
+                        }
+                    } catch (e) { /* ignore */ }
+
+                    // التحقق مما إذا كان يمكن التوقع
+                    let canPredict = false;
+                    let predictDisabled = true;
+                    let predictText = "🔒 غير متاح";
+
+                    // المباراة قابلة للتوقع فقط إذا:
+                    // 1. ليست مباراة "Winner" 
+                    // 2. لم تنتهِ بعد
+                    // 3. ليست جارية
+                    // 4. لدينا اسم المستخدم
+                    if (!isWinnerMatch && !isFinished && !isLive && currentUser) {
+                        canPredict = true;
+                        predictDisabled = false;
+                        predictText = "🔮 توقع";
+                    } else if (!currentUser) {
+                        predictText = "👤 سجل أولاً";
+                    } else if (isWinnerMatch) {
+                        predictText = "🚫 غير متاح";
+                    } else if (isFinished) {
+                        predictText = "✅ منتهية";
+                    } else if (isLive) {
+                        predictText = "🔴 جارية";
+                    }
+
+                    // التحقق مما إذا كان المستخدم قد توقع بالفعل
+                    const matchId = match.match_id || match.id || `${home}_${away}`;
+                    const hasPrediction = userPredictions.some(p => p.match_id === matchId);
+
+                    if (hasPrediction) {
+                        predictText = "✅ تم التوقع";
+                        predictDisabled = true;
+                    }
+
+                    // عرض الوقت المنقضي للمساعدة في التصحيح
+                    const elapsedDisplay = match.time_elapsed && match.time_elapsed !== "-" ? 
+                        ` (${match.time_elapsed})` : '';
+
+                    html += `
+                        <tr>
+                            <td>
+                                <span class="flag-icon">${homeFlag}</span>
+                                ${home}
+                            </td>
+                            <td class="score">
+                                ${match.home_score ?? "-"}
+                                -
+                                ${match.away_score ?? "-"}
+                            </td>
+                            <td>
+                                <span class="flag-icon">${awayFlag}</span>
+                                ${away}
+                            </td>
+                            <td style="font-size:0.6rem;color:var(--text-muted);">
+                                ${formattedDate}
+                            </td>
+                            <td>
+                                <span class="status-badge ${matchStatus.class}">${matchStatus.text}${elapsedDisplay}</span>
+                            </td>
+                            <td>
+                                <button class="predict-btn ${hasPrediction ? 'saved' : ''}" 
+                                    onclick="openPredictModal('${matchId}', '${home}', '${away}')"
+                                    ${predictDisabled ? 'disabled' : ''}>
+                                    ${predictText}
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                html += `</table>`;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        //  RENDER MY PREDICTIONS
+        // ============================================================
+        function renderMyPredictions() {
+            const container = document.getElementById("myPredictionsContainer");
+
+            if (!currentUser) {
+                container.innerHTML = `
+                    <div class="empty-state"><span class="icon">👤</span> أدخل اسمك من خلال التوقع على مباراة<br>
+                        <small style="color:var(--text-muted);font-size:0.6rem;">اضغط على أي مباراة للبدء</small>
+                    </div>
+                `;
+                return;
+            }
+
+            if (userPredictions.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state"><span class="icon">📭</span> لا توجد توقعات مسجلة لك<br>
+                        <small style="color:var(--text-muted);font-size:0.6rem;">توقع على المباريات المتاحة</small>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = `<div class="round-title">🔮 توقعاتي (${userPredictions.length})</div>`;
+            html += `
+                <table>
+                    <tr>
+                        <th>المباراة</th>
+                        <th>توقعي</th>
+                        <th>التاريخ</th>
+                    </tr>
+            `;
+
+            userPredictions.forEach(p => {
+                const parts = (p.match_id || "").split("_");
+                const team1 = parts.length > 1 ? translateToArabic(parts[1]) : "?";
+                const team2 = parts.length > 2 ? translateToArabic(parts[2]) : "?";
+                const flag1 = getFlag(team1);
+                const flag2 = getFlag(team2);
+
+                let predText = p.prediction;
+                if (predText === 'DRAW') {
+                    predText = '🤝 تعادل';
+                } else {
+                    const predAr = translateToArabic(predText);
+                    predText = `🏆 ${predAr}`;
+                }
+
+                const date = p.created_at ? new Date(p.created_at).toLocaleDateString('ar-SA') : '-';
+
+                html += `
+                    <tr>
+                        <td>${flag1} ${team1} 🆚 ${flag2} ${team2}</td>
+                        <td style="color:var(--gold-light);font-weight:700;">${predText}</td>
+                        <td style="font-size:0.6rem;color:var(--text-muted);">${date}</td>
+                    </tr>
+                `;
+            });
+
+            html += `</table>`;
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        //  OPEN PREDICT MODAL
+        // ============================================================
+        function openPredictModal(matchId, home, away) {
+            // التحقق من أن المباراة ليست "Winner"
+            const match = allGames.find(m =>
+                (m.match_id || m.id || `${translateToArabic(m.home_team_name_en)}_${translateToArabic(m.away_team_name_en)}`) ===
+                matchId
+            );
+
+            if (match) {
+                const matchName = (match.name || match.match_name || "").toLowerCase();
+                if (matchName.includes("winner")) {
+                    showToast("🚫 لا يمكن التوقع على مباراة فائز", true);
+                    return;
+                }
+
+                // التحقق من حالة المباراة
+                const status = getMatchStatus(match);
+                if (status.status === 'finished') {
+                    showToast("🚫 هذه المباراة انتهت بالفعل", true);
+                    return;
+                }
+                if (status.status === 'live') {
+                    showToast("🚫 المباراة جارية حالياً، لا يمكن التوقع", true);
+                    return;
+                }
+            }
+
+            selectedMatchId = matchId;
+            currentMatch = { home, away };
+
+            document.getElementById("predictModalTitle").textContent = `🔮 توقع: ${home} 🆚 ${away}`;
+            document.getElementById("predictModalSubtitle").textContent = "اختر الفريق الذي تعتقد أنه سيفوز";
+
+            // تعبئة اسم المستخدم
+            const nameInput = document.getElementById("userNameInput");
+            nameInput.value = currentUser;
+
+            // إعادة تعيين الاختيار
+            selectedTeam = null;
+            document.querySelectorAll('#predictOptions button').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+
+            document.getElementById("submitPredictionBtn").disabled = true;
+
+            // التحقق مما إذا كان قد توقع بالفعل
+            const hasPrediction = userPredictions.some(p => p.match_id === matchId);
+            if (hasPrediction) {
+                document.getElementById("submitPredictionBtn").disabled = true;
+                document.getElementById("predictModalSubtitle").textContent = "✅ لقد توقعت بالفعل على هذه المباراة";
+            }
+
+            document.getElementById("predictModal").classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // التركيز على حقل الاسم
+            setTimeout(() => nameInput.focus(), 100);
+        }
+
+        // ============================================================
+        //  CLOSE PREDICT MODAL
+        // ============================================================
+        function closePredictModal() {
+            document.getElementById("predictModal").classList.remove('active');
+            document.body.style.overflow = '';
+            selectedTeam = null;
+        }
+
+        // ============================================================
+        //  SELECT PREDICTION
+        // ============================================================
+        function selectPrediction(team) {
+            selectedTeam = team;
+            document.querySelectorAll('#predictOptions button').forEach(btn => {
+                btn.classList.toggle('selected', btn.dataset.team === team);
+            });
+            document.getElementById("submitPredictionBtn").disabled = false;
+        }
+
+        // ============================================================
+        //  SUBMIT PREDICTION
+        // ============================================================
+        async function submitPrediction() {
+            if (!supabaseClient) {
+                showToast("⚠️ مشكلة في الاتصال بقاعدة البيانات", true);
+                return;
+            }
+
+            const nameInput = document.getElementById("userNameInput");
+            const userName = nameInput.value.trim();
+
+            if (!userName) {
+                showToast("⚠️ الرجاء إدخال اسمك", true);
+                nameInput.focus();
+                return;
+            }
+
+            if (!selectedTeam) {
+                showToast("⚠️ الرجاء اختيار الفائز", true);
+                return;
+            }
+
+            if (!selectedMatchId || !currentMatch) {
+                showToast("⚠️ حدث خطأ، حاول مرة أخرى", true);
+                return;
+            }
+
+            // حفظ اسم المستخدم
+            currentUser = userName;
+            localStorage.setItem('wc_user_name', userName);
+
+            let predictionValue;
+            if (selectedTeam === 'team1') {
+                predictionValue = currentMatch.home;
+            } else if (selectedTeam === 'team2') {
+                predictionValue = currentMatch.away;
+            } else {
+                predictionValue = 'DRAW';
+            }
+
+            const predictionData = {
+                user_name: userName,
+                match_id: selectedMatchId,
+                prediction: predictionValue,
+                created_at: new Date().toISOString()
+            };
+
+            try {
+                document.getElementById("submitPredictionBtn").disabled = true;
+                document.getElementById("submitPredictionBtn").textContent = "⏳ جاري الحفظ...";
+
+                const { data, error } = await supabaseClient
+                    .from("predictions")
+                    .insert([predictionData]);
+
+                if (error) throw error;
+
+                showToast("✅ تم حفظ توقعك بنجاح!");
+
+                // تحديث التوقعات المحلية
+                await loadUserPredictions();
+
+                // إعادة تحميل المباريات
+                renderMatches();
+                renderMyPredictions();
+
+                closePredictModal();
+
+            } catch (error) {
+                console.error("❌ Submit error:", error);
+                showToast("❌ فشل حفظ التوقع: " + error.message, true);
+            } finally {
+                document.getElementById("submitPredictionBtn").disabled = false;
+                document.getElementById("submitPredictionBtn").textContent = "✅ حفظ التوقع";
+            }
+        }
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // التحقق من وجود اسم المستخدم
+            if (currentUser) {
+                document.getElementById("userNameInput").value = currentUser;
+            }
+
+            // تحميل المباريات
+            loadGames();
+
+            // تحديث تلقائي كل 30 ثانية
+            setInterval(() => {
+                if (document.getElementById('tab-matches').classList.contains('active')) {
+                    loadGames();
+                }
+            }, 30000);
+
+            // إغلاق المودال بالضغط على ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') closePredictModal();
+            });
+
+            // إغلاق المودال بالضغط على الخلفية
+            document.getElementById("predictModal").addEventListener('click', function(e) {
+                if (e.target === this) closePredictModal();
+            });
+        });
+
+        // ============================================================
+        //  EXPOSE FUNCTIONS TO GLOBAL SCOPE
+        // ============================================================
+        window.loadGames = loadGames;
+        window.switchTab = switchTab;
+        window.openPredictModal = openPredictModal;
+        window.closePredictModal = closePredictModal;
+        window.selectPrediction = selectPrediction;
+        window.submitPrediction = submitPrediction;
+        window.showToast = showToast;
+    </script>
+
+</body>
+
+</html>
